@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>to-pinterest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">to-pinterest</span>
+      </div>
+      <button id="btnScan" class="icon-btn" type="button" title="刷新">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- Video switcher (only when current page has >1 video) -->
+      <div id="candidateList" class="candidate-list" hidden></div>
+
+      <!-- Focused Video Player & Action -->
+      <section id="composerSection" class="composer" hidden>
+        <div class="player-wrap">
+          <video id="videoPlayer" class="video-player" controls playsinline preload="metadata"></video>
+        </div>
+
+        <!-- Board combobox: ONLY shown when Pinterest boards were fetched -->
+        <div id="boardField" class="board-field" hidden>
+          <div class="combobox">
+            <input
+              id="boardInput"
+              class="board-input"
+              type="text"
+              placeholder="选择画板"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </div>
+          <div id="boardDropdown" class="board-dropdown" hidden></div>
+        </div>
+
+        <button id="btnPrimarySave" class="btn btn-primary" type="button">保存视频</button>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="empty-state" hidden>
+        <div id="emptyTitle" class="empty-title">未检测到视频</div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
